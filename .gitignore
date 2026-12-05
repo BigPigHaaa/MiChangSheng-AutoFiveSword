@@ -1,0 +1,24 @@
+# 编译产物
+bin/
+obj/
+src/bin/
+src/obj/
+
+# 打包产物
+dist/
+
+# 工坊上传元数据（含 SteamID，不要入库）
+*.bin
+Mod.bin
+
+# 封面原始素材（体积大，不入库；仓库只保留 assets/logo.jpg）
+_cover_raw/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 日志
+*.log
+*.pdb

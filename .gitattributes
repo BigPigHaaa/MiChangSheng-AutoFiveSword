@@ -1,0 +1,7 @@
+# 源码与图片按原样保存，不做换行符转换
+* -text
+
+*.png binary
+*.jpg binary
+*.dll binary
+*.bin binary
