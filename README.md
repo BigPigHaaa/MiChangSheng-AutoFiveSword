@@ -117,6 +117,17 @@ dotnet build -c Release `
 
 ---
 
+## 版本号同步
+
+版本号散落在四处（csproj、`Plugin.cs` 常量、使用说明标题、本 README），手工改容易漏。用脚本一处改全：
+
+```powershell
+.\set-version.ps1 1.2.4          # 改写四处
+.\set-version.ps1 1.2.4 -DryRun  # 只看会改什么，不写文件
+```
+
+脚本会先检查四处是否都能匹配到，**任何一处匹配失败就整体中止**，不会出现改了一半的状态。改完提示继续 `.\build.ps1`。
+
 ## 项目结构
 
 ```
@@ -127,7 +138,8 @@ src/
 └── AutoFiveSword.csproj
 assets/logo.jpg     封面图
 使用说明.txt         完整使用说明（含感悟战指标对照表）
-build.ps1          打包脚本
+build.ps1          编译 + 打包脚本
+set-version.ps1    版本号同步脚本（改一处，同步四处）
 ```
 
 ---
